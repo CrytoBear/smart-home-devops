@@ -88,7 +88,7 @@ Wokwi runs on the internet and cannot reach a broker on this PC. The Mosquitto c
 4. Click the DHT22 sensor and raise the temperature to 35 °C. The room becomes HOT and the red LED turns on.
 5. Press **Turn fan on** for `room-01` on the dashboard. The blue LED in Wokwi turns on.
 
-This part needs internet access with outgoing port 1883 open. If the network blocks it, the other three rooms still work.
+This part needs internet access with outgoing port 1883 open. If the network blocks it, the other four rooms still work.
 
 ### 3. Android app
 
@@ -147,3 +147,9 @@ The second job starts only if the first passes. Results are in the **Actions** t
 - Settings are optional. Copy `.env.example` to `.env` to change the port, the hot-room temperature or the simulator speed. `.env` is ignored by Git.
 - The project uses no passwords or API keys, so there are no secrets in this repository.
 - The public MQTT broker has no login, so anyone who knows the topic could read or send messages. This is acceptable for simulated data. A real system would need a private broker with TLS and a login.
+
+## Evidence
+
+Screenshots of the running system are in [docs/Evidence.pdf](docs/Evidence.pdf).
+
+Wokwi project: https://wokwi.com/projects/484832310507071489
