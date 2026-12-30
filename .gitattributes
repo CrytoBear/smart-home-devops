@@ -1,0 +1,5 @@
+# Keep Linux line endings so files mounted into containers also work on Windows
+* text=auto eol=lf
+*.png binary
+*.aia binary
+*.apk binary
