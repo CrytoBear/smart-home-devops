@@ -1,15 +1,15 @@
-"""Rules of the system. No network or database here, so it is easy to test."""
+
 
 import json
 
 VALID_FAN_STATES = ("on", "off")
-OFFLINE_AFTER = 15  # seconds without a reading
-WARM_MARGIN = 4  # a room is WARM from this many degrees below the HOT line
+OFFLINE_AFTER = 15  
+WARM_MARGIN = 4  
 
 
 def read_number(data, name, low, high):
     value = data.get(name)
-    # bool counts as a number in Python, so it is rejected separately
+
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} must be a number")
     if not low <= value <= high:
@@ -18,7 +18,7 @@ def read_number(data, name, low, high):
 
 
 def parse_telemetry(payload):
-    """Turn a raw MQTT payload into a clean reading, or raise ValueError."""
+    
     try:
         data = json.loads(payload)
     except (ValueError, UnicodeDecodeError) as error:
@@ -29,7 +29,7 @@ def parse_telemetry(payload):
         raise ValueError("fan must be on or off")
 
     return {
-        # The DHT22 sensor can measure -40 to 80 C and 0 to 100 %
+        
         "temperature": read_number(data, "temperature", -40, 80),
         "humidity": read_number(data, "humidity", 0, 100),
         "fan": data["fan"],
@@ -46,8 +46,7 @@ def room_status(temperature, threshold):
 
 
 def is_new_alert(previous, temperature, threshold):
-    """Alert only when the temperature crosses the line, not on every hot reading."""
-    was_hot = previous is not None and previous >= threshold
+    
     return temperature >= threshold and not was_hot
 
 

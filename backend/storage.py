@@ -1,9 +1,9 @@
-"""SQLite storage for readings and alerts."""
+
 
 import sqlite3
 from contextlib import closing
 
-KEEP_PER_ROOM = 500  # older readings are removed so the file stays small
+KEEP_PER_ROOM = 500  
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS readings (
@@ -65,7 +65,7 @@ class Storage:
         return rows[0] if rows else None
 
     def history(self, room_id, limit):
-        """Newest `limit` readings, returned oldest first for the chart."""
+        
         rows = self._query(
             "SELECT temperature, humidity, fan, source, created_at FROM readings "
             "WHERE room_id = ? ORDER BY id DESC LIMIT ?",

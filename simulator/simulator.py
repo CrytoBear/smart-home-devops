@@ -1,4 +1,4 @@
-"""Simulated rooms (room-02 to room-04). The data is NOT from real sensors."""
+
 
 import json
 import os
@@ -17,14 +17,14 @@ class SimulatedRoom:
         self.room_id = room_id
         self.temperature = temperature
         self.humidity = humidity
-        self.speed = speed  # largest change per reading, in C
+        self.speed = speed  
         self.fan = "off"
         self.warming = True
 
     def step(self):
-        """Move time forward by one reading."""
+        
         if self.temperature >= HOTTEST:
-            self.warming = False  # the weather cools down
+            self.warming = False  
         elif self.temperature <= COOLEST:
             self.warming = True
 
@@ -73,7 +73,7 @@ def main():
         if room:
             room.handle_command(message.payload)
             print(f"{room.room_id} fan is now {room.fan}")
-            publish(client, room)  # confirm straight away
+            publish(client, room)  
 
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
     client.on_connect = on_connect

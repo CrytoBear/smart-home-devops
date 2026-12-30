@@ -1,4 +1,4 @@
-"""Start point used by gunicorn: joins the storage, MQTT link and web app."""
+
 
 import logging
 import os

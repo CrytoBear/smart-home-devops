@@ -1,4 +1,4 @@
-"""Shared test setup. No Docker or MQTT broker is needed to run the tests."""
+
 
 import json
 import sys
@@ -14,7 +14,7 @@ from storage import Storage  # noqa: E402
 
 
 class FakeLink:
-    """Stands in for the MQTT connection and remembers what was sent."""
+    
 
     def __init__(self):
         self.connected = True
@@ -58,7 +58,7 @@ def client(service, link):
 
 @pytest.fixture
 def send(service):
-    """Pretend a room sent a reading."""
+    
 
     def _send(temperature, room_id="room-02", humidity=60, fan="off"):
         reading = {"temperature": temperature, "humidity": humidity, "fan": fan, "source": "test"}

@@ -1,4 +1,4 @@
-"""Flask application: REST API and dashboard page."""
+
 
 import time
 
@@ -98,7 +98,7 @@ def create_app(service, link):
             return jsonify(error="fan must be on or off"), 400
         if not link.send_fan_command(room_id, fan):
             return jsonify(error="MQTT broker is not connected"), 503
-        # 202: sent. The room confirms it in its next telemetry message.
+     
         return jsonify(sent=True, fan=fan), 202
 
     return app

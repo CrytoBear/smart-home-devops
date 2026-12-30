@@ -1,7 +1,7 @@
-// Dashboard: asks the backend for new data every 2 seconds.
+
 const REFRESH_MS = 2000;
 const $ = (id) => document.getElementById(id);
-const waiting = {}; // room id -> fan state we asked for and are waiting to see
+const waiting = {}; 
 let threshold = 32;
 let points = [];
 
@@ -83,7 +83,7 @@ function drawChart() {
   const height = box.clientHeight;
   const area = { left: 44, right: width - 48, top: 28, bottom: height - 26 };
   const x = (i) => area.left + (i / (points.length - 1)) * (area.right - area.left);
-  // The axis covers all readings and the HOT line, rounded out to 5 degrees
+  
   const values = points.map((p) => p.temperature).concat(threshold);
   const low = Math.floor((Math.min(...values) - 1) / 5) * 5;
   const high = Math.ceil((Math.max(...values) + 1) / 5) * 5;
@@ -151,7 +151,7 @@ function drawAlerts(alerts) {
 
 async function refreshChart() {
   points = await getJson(`api/rooms/${$("chart-room").value}/history`);
-  if (!$("chart").matches(":hover")) drawChart(); // keep the tooltip still
+  if (!$("chart").matches(":hover")) drawChart(); 
   drawTable();
 }
 
@@ -161,8 +161,7 @@ async function refresh() {
     const firstLoad = $("chart-room").options.length === 0;
     threshold = rooms[0].threshold;
     rooms.forEach(updateCard);
-    if (firstLoad) $("chart-room").value = "room-02"; // always has simulated data
-    drawAlerts(await getJson("api/alerts"));
+    if (firstLoad) $("chart-room").value = "room-02"; 
     await refreshChart();
     $("connection").textContent = `Live, updated ${new Date().toLocaleTimeString()}`;
   } catch (error) {

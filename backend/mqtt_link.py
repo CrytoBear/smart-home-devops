@@ -1,4 +1,4 @@
-"""Connects the backend to the MQTT broker."""
+
 
 import json
 import logging
@@ -19,7 +19,7 @@ class MqttLink:
         self.client.on_message = self._on_message
 
     def start(self):
-        # connect_async + loop_start reconnects by itself if the broker restarts
+        
         self.client.connect_async(self.host, 1883)
         self.client.loop_start()
 
@@ -27,7 +27,7 @@ class MqttLink:
         return self.client.is_connected()
 
     def send_fan_command(self, room_id, fan):
-        """Return True if the command was handed to the broker."""
+        
         if not self.is_connected():
             return False
         topic = f"{TOPIC_PREFIX}/{room_id}/command"
@@ -36,7 +36,7 @@ class MqttLink:
 
     def _on_connect(self, client, _userdata, _flags, reason_code, _properties):
         log.info("connected to %s: %s", self.host, reason_code)
-        # Subscribing here means it is repeated after every reconnect
+        
         client.subscribe(f"{TOPIC_PREFIX}/+/telemetry")
 
     def _on_message(self, _client, _userdata, message):
@@ -46,5 +46,5 @@ class MqttLink:
         except ValueError as error:
             log.warning("ignored message from %s: %s", room_id, error)
         except Exception:
-            # One bad message must not stop the MQTT thread
+            
             log.exception("could not save message from %s", room_id)

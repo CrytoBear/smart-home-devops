@@ -1,6 +1,6 @@
-# Smart room for ESP32 (MicroPython), made to run in the Wokwi simulator.
-# DHT22 sensor -> temperature and humidity, red LED -> room is hot,
-# blue LED -> stands in for the fan.
+
+
+
 import json
 import time
 
@@ -9,19 +9,19 @@ import machine
 import network
 from umqtt.simple import MQTTClient
 
-WIFI_SSID = "Wokwi-GUEST"  # Wokwi's virtual WiFi, it has no password
+WIFI_SSID = "Wokwi-GUEST"  
 WIFI_PASSWORD = ""
 BROKER = "broker.hivemq.com"
 TOPIC = "smarthome-hilmi-7k2q/room-01/"
 
 HOT_THRESHOLD = 32
-SEND_EVERY_MS = 3000  # the DHT22 needs at least 2 seconds between readings
+SEND_EVERY_MS = 3000  
 
 sensor = dht.DHT22(machine.Pin(15))
 hot_led = machine.Pin(26, machine.Pin.OUT, value=0)
 fan_led = machine.Pin(25, machine.Pin.OUT, value=0)
 
-last_reading = None  # (temperature, humidity)
+last_reading = None  
 
 
 def fan_state():
@@ -81,7 +81,7 @@ def connect_mqtt():
         if wanted in ("on", "off"):
             fan_led.value(wanted == "on")
             print("Fan is now", wanted)
-            publish_state(client)  # confirm to the dashboard straight away
+            publish_state(client)  
 
     client.set_callback(on_command)
     client.connect()
