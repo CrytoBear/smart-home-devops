@@ -11,6 +11,7 @@ ROOMS = {
     "room-02": "Bedroom",
     "room-03": "Kitchen",
     "room-04": "Study room",
+    "room-05": "Guest room",
 }
 
 

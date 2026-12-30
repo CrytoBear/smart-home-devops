@@ -58,6 +58,7 @@ def main():
         "room-02": SimulatedRoom("room-02", temperature=30, humidity=65, speed=0.5),
         "room-03": SimulatedRoom("room-03", temperature=27, humidity=70, speed=0.4),
         "room-04": SimulatedRoom("room-04", temperature=26, humidity=60, speed=0.3),
+        "room-05": SimulatedRoom("room-05", temperature=26, humidity=60, speed=0.3),
     }
 
     def publish(client, room):

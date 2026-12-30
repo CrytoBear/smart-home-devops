@@ -25,7 +25,7 @@ def test_reading_reaches_the_api(client, send):
 
 def test_room_without_readings_shows_no_data(client):
     rooms = client.get("/api/rooms").get_json()
-    assert len(rooms) == 4
+    assert len(rooms) == 5
     assert {r["status"] for r in rooms} == {"NO DATA"}
 
 
