@@ -23,7 +23,7 @@ def wait_for(description, check, seconds=60):
                 print("PASS", description)
                 return
         except OSError:
-            pass  
+            pass
         time.sleep(1)
     print("FAIL", description)
     sys.exit(1)

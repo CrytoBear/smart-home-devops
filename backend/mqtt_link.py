@@ -1,5 +1,4 @@
 
-
 import json
 import logging
 
@@ -19,7 +18,6 @@ class MqttLink:
         self.client.on_message = self._on_message
 
     def start(self):
-        
         self.client.connect_async(self.host, 1883)
         self.client.loop_start()
 
@@ -27,7 +25,6 @@ class MqttLink:
         return self.client.is_connected()
 
     def send_fan_command(self, room_id, fan):
-        
         if not self.is_connected():
             return False
         topic = f"{TOPIC_PREFIX}/{room_id}/command"
@@ -36,7 +33,6 @@ class MqttLink:
 
     def _on_connect(self, client, _userdata, _flags, reason_code, _properties):
         log.info("connected to %s: %s", self.host, reason_code)
-        
         client.subscribe(f"{TOPIC_PREFIX}/+/telemetry")
 
     def _on_message(self, _client, _userdata, message):
@@ -46,5 +42,4 @@ class MqttLink:
         except ValueError as error:
             log.warning("ignored message from %s: %s", room_id, error)
         except Exception:
-            
             log.exception("could not save message from %s", room_id)

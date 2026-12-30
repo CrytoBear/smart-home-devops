@@ -1,9 +1,8 @@
 
-
 import sqlite3
 from contextlib import closing
 
-KEEP_PER_ROOM = 500  
+KEEP_PER_ROOM = 500
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS readings (
@@ -65,7 +64,6 @@ class Storage:
         return rows[0] if rows else None
 
     def history(self, room_id, limit):
-        
         rows = self._query(
             "SELECT temperature, humidity, fan, source, created_at FROM readings "
             "WHERE room_id = ? ORDER BY id DESC LIMIT ?",

@@ -1,5 +1,4 @@
 
-
 import json
 import sys
 from pathlib import Path
@@ -14,7 +13,6 @@ from storage import Storage  # noqa: E402
 
 
 class FakeLink:
-    
 
     def __init__(self):
         self.connected = True
@@ -58,7 +56,6 @@ def client(service, link):
 
 @pytest.fixture
 def send(service):
-    
 
     def _send(temperature, room_id="room-02", humidity=60, fan="off"):
         reading = {"temperature": temperature, "humidity": humidity, "fan": fan, "source": "test"}

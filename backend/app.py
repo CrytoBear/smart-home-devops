@@ -1,5 +1,4 @@
 
-
 import time
 
 from flask import Flask, jsonify, request
@@ -98,7 +97,6 @@ def create_app(service, link):
             return jsonify(error="fan must be on or off"), 400
         if not link.send_fan_command(room_id, fan):
             return jsonify(error="MQTT broker is not connected"), 503
-     
         return jsonify(sent=True, fan=fan), 202
 
     return app

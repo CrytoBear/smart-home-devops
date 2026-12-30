@@ -1,15 +1,13 @@
 
-
 import json
 
 VALID_FAN_STATES = ("on", "off")
-OFFLINE_AFTER = 15  
-WARM_MARGIN = 4  
+OFFLINE_AFTER = 15
+WARM_MARGIN = 4
 
 
 def read_number(data, name, low, high):
     value = data.get(name)
-
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} must be a number")
     if not low <= value <= high:
@@ -18,7 +16,6 @@ def read_number(data, name, low, high):
 
 
 def parse_telemetry(payload):
-    
     try:
         data = json.loads(payload)
     except (ValueError, UnicodeDecodeError) as error:
@@ -29,7 +26,6 @@ def parse_telemetry(payload):
         raise ValueError("fan must be on or off")
 
     return {
-        
         "temperature": read_number(data, "temperature", -40, 80),
         "humidity": read_number(data, "humidity", 0, 100),
         "fan": data["fan"],
@@ -46,7 +42,7 @@ def room_status(temperature, threshold):
 
 
 def is_new_alert(previous, temperature, threshold):
-    
+    was_hot = previous is not None and previous >= threshold
     return temperature >= threshold and not was_hot
 
 
