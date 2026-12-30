@@ -161,7 +161,8 @@ async function refresh() {
     const firstLoad = $("chart-room").options.length === 0;
     threshold = rooms[0].threshold;
     rooms.forEach(updateCard);
-    if (firstLoad) $("chart-room").value = "room-02"; 
+    if (firstLoad) $("chart-room").value = "room-02";
+    drawAlerts(await getJson("api/alerts")); 
     await refreshChart();
     $("connection").textContent = `Live, updated ${new Date().toLocaleTimeString()}`;
   } catch (error) {
